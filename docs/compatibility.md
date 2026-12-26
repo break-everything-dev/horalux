@@ -1,8 +1,8 @@
 # Compatibility: what was tested, and what was not
 
 Horalux is new, so here is exactly what has been tried rather than a list of
-promises. Everything below was tested **headlessly in a container without a
-GPU**: virtual X servers, headless or nested compositors, screenshots checked
+promises. Everything about Linux was tested **headlessly in a container without a
+GPU** ([Windows](#windows) has its own section): virtual X servers, headless or nested compositors, screenshots checked
 pixel by pixel, and injected (fake) mouse clicks. That is a good way to check
 the logic, and no substitute for your real desktop. Please treat the ✗ and ~
 marks as invitations to report back.
@@ -132,6 +132,30 @@ c. **Tiling window managers:** the desktop shows only where no tiled window
 Not tested: real desktop shells drawing the wallpaper and icons
 (`plasmashell`, `xfdesktop`, GNOME's desktop icons extension); test windows
 stood in for them.
+
+## Windows
+
+Every change is checked on GitHub's Windows Server 2025 machines, which have the
+same desktop as Windows 11 24H2: one monitor with 1024x768 pixels at 100 %, and no
+graphics card. There the installed programs run on the real desktop, and a script
+looks at the screen, clicks on the clock and opens the settings window.
+
+| Checked | Result |
+|---|---|
+| Place, transparency, seconds, hide and show | ✓ |
+| Stays above windows, and above full-screen windows | ✓ |
+| Behind full-screen windows with `over_fullscreen = false` | ✓ |
+| Click-through: a click on the clock reaches the window below | ✓ |
+| Never focused, not in the taskbar | ✓ |
+| On the desktop (`layer = "desktop"`), also with "Show desktop" (Win+D) | ✓ |
+| No processor time while hidden | ✓ |
+| Start at login, settings window with and without `--software-rendering` | ✓ |
+| Install, update while the clock runs, uninstall, portable copy | ✓ |
+| Windows 10 | ✗ (should work from version 1809) |
+| Scales other than 100 %, several monitors, monitors plugged in and out | ✗ |
+| Sleep and wake-up, changing the clock or the time zone by hand | ✗ |
+| Real games and video players in full screen | ✗ (exclusive full screen cannot work) |
+| Windows on ARM | ✗ (it may run the same programs in emulation) |
 
 ## Never verified anywhere
 
